@@ -1,0 +1,27 @@
+# Data Files (Do not commit books!)
+*.pdf
+*.epub
+*.mobi
+*.azw3
+
+# Logs and Reports
+*.log
+*.json
+*.txt
+!requirements.txt
+!LICENSE.txt
+!force_ocr_list.txt
+
+# System / Temp
+__pycache__/
+*.pyc
+.DS_Store
+temp_*/
+trash_*/
+merged/
+
+# Specific huge files
+Design_Patterns_Complete.pdf
+Design_Patterns_Complete_Compressed.pdf
+Database_Network_Scripts_Complete.pdf
+Testing_Books_Complete.pdf

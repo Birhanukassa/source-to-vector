@@ -1,0 +1,3 @@
+/mnt/d/Project/Testing-books/Advanced Software Testing - Vol. 1, 2nd Edition Guide to the ISTQB Advanced Certification as an Advanced Test Analyst.pdf
+/mnt/d/Project/Testing-books/Agile Software Development, Principles, Patterns, and Practices.pdf
+/mnt/d/Project/Testing-books/Foundations of Software Testing ISTQB Certification, 4th .pdf
