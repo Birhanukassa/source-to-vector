@@ -23,10 +23,9 @@ def check_structure(path):
         print(f"   ❌ CORRUPTED: {e}")
         return 0
 
-def check_text_coverage(path, total_pages):
+def check_text_coverage(path, total_pages, target_samples=200):
     # Dynamic sampling: Target ~200 checks maximum to keep it fast
     # For 123k pages, checking 2500 times is too slow (subprocess overhead).
-    target_samples = 200
     sample_rate = max(50, total_pages // target_samples)
     
     print(f"2. 🔍 Checking Text/OCR (Sampling every {sample_rate} pages)...")
@@ -140,11 +139,14 @@ def check_dpi(path):
         print(f"   ❌ Error checking DPI: {e}")
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("Usage: python3 16_inspect_master.py <pdf_path>")
-        sys.exit(1)
-        
-    fpath = sys.argv[1]
+    import argparse
+    parser = argparse.ArgumentParser(description="Inspect PDF Master File")
+    parser.add_argument("file_path", help="Path to PDF file")
+    parser.add_argument("--samples", type=int, default=200, help="Number of text coverage samples (default: 200)")
+    
+    args = parser.parse_args()
+    
+    fpath = args.file_path
     if not os.path.exists(fpath):
         print(f"File not found: {fpath}")
         sys.exit(1)
@@ -154,7 +156,7 @@ if __name__ == "__main__":
     
     pages = check_structure(fpath)
     if pages > 0:
-        check_text_coverage(fpath, pages)
+        check_text_coverage(fpath, pages, target_samples=args.samples)
         check_dpi(fpath)
     
     print("="*50)
