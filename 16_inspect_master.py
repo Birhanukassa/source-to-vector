@@ -23,11 +23,13 @@ def check_structure(path):
         print(f"   ❌ CORRUPTED: {e}")
         return 0
 
-def check_text_coverage(path, total_pages, sample_rate=50):
-    print(f"2. 🔍 Checking Text/OCR (Sampling every {sample_rate} pages)...")
+def check_text_coverage(path, total_pages):
+    # Dynamic sampling: Target ~200 checks maximum to keep it fast
+    # For 123k pages, checking 2500 times is too slow (subprocess overhead).
+    target_samples = 200
+    sample_rate = max(50, total_pages // target_samples)
     
-    # We use pdftotext to extract text from specific pages
-    # This is faster than processing the whole file
+    print(f"2. 🔍 Checking Text/OCR (Sampling every {sample_rate} pages)...")
     
     pages_to_check = range(1, total_pages + 1, sample_rate)
     total_checks = len(pages_to_check)
@@ -35,7 +37,11 @@ def check_text_coverage(path, total_pages, sample_rate=50):
     
     print(f"   Scanning {total_checks} sample pages...", end=" ", flush=True)
     
-    for page in pages_to_check:
+    for i, page in enumerate(pages_to_check):
+        # Progress indicator every 10 checks
+        if i % 10 == 0:
+            print(".", end="", flush=True)
+            
         try:
             # -f (first) -l (last)
             cmd = ["pdftotext", "-f", str(page), "-l", str(page), path, "-"]
