@@ -13,7 +13,7 @@ def get_files(base_dir):
     for root, dirs, files in os.walk(base_dir):
         for file in files:
             # exclude known merged files patterns
-            if file.startswith("merged_") or file.startswith("mergin-") or file.startswith("Algorithm_Books"):
+            if file.startswith("merged_") or file.startswith("mergin-") or file.startswith("Algorithm_Books") or "Project_Complete_Master" in file:
                 continue
             if "merged-algo-books" in root or "trash" in root:
                 continue

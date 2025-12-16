@@ -6,6 +6,9 @@ A robust suite of tools for processing, repairing, digitizing (OCR), and merging
 - **Smart Repair**: Detects and fixes corrupted PDFs without data loss.
 - **EPUB Conversion**: High-fidelity EPUB-to-PDF conversion using `WeasyPrint` (preserves images/layout).
 - **Intelligent OCR**: Scans PDFs for text density and applies "Force OCR" only to image-based files.
+- `10_pdf_split_smart.py`: **[Utility]** "Safe Squeeze" splitter (V2) - Safe trimming.
+- `13_resplit_oversized.py`: **[Utility]** Fixes oversized chunks by resplitting them.
+- `16_inspect_master.py`: **[QA]** Final quality gate inspector (Health/OCR/DPI).
 - **Deduplication**: Identifies and removes duplicate books (Binary & Semantic).
 - **Merge & Compress**: Combines hundreds of books into a single optimized master PDF.
 
