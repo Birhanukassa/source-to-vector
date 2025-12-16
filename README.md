@@ -14,10 +14,32 @@ A robust suite of tools for processing, repairing, digitizing (OCR), and merging
    ```bash
    pip install -r requirements.txt
    ```
-2. Install System Tools (Ghostscript, Pandoc):
+2. Install System Tools:
    ```bash
-   sudo apt-get install ghostscript pandoc
+   sudo apt-get install ghostscript pandoc poppler-utils ocrmypdf
    ```
+
+## 🚀 Quick Start (Production Pipeline)
+
+**The Master Script (`pipeline_master.py`)** is the recommended way to process a library. It runs all 6 stages sequentially with error handling and retry logic.
+
+### 1. Run Full Pipeline
+```bash
+python3 pipeline_master.py "/path/to/your/pdf_library"
+```
+**This will:**
+1.  **Stage 0:** Convert EPUBs -> PDF (deletes original EPUBs if successful).
+2.  **Stage 1:** Health Check (Repairs corrupted files).
+3.  **Stage 2:** OCR (Adds text to image-only PDFs).
+4.  **Stage 3:** DPI Verification.
+5.  **Stage 4:** Compress to 300 DPI (High Quality).
+6.  **Stage 5:** Merge into `Project_Complete_Master.pdf`.
+
+### 2. Resume Interrupted Output
+If compression/merge was interrupted, use the resume script to skip completed steps:
+```bash
+python3 resume_from_compression.py "/path/to/library"
+```
 
 ## Complete Workflow (Step-by-Step Tutorial)
 
@@ -80,16 +102,12 @@ python3 main.py dedup "/mnt/d/Project/Books" --semantic
 ## Tools Reference (Advanced)
 For deep technical details (Why/How), see: [ARCHITECTURE.md](ARCHITECTURE.md).
 
-- `01_pdf_health_check.py`: Non-destructive MRI scan of PDF structure.
-- `02_pdf_repair.py`: Ghostscript-based PDF reconstruction agent.
-- `03_epub_to_pdf.py`: Pandoc+WeasyPrint converter with Smart Skip.
-- `04_pdf_ocr_diagnose.py`: Statistical text density analyzer.
-- `05_pdf_ocr_apply.py`: OCRmyPDF wrapper with Deskew/Clean.
-- `06_pdf_merge.py`: Recursive book merger with ToC injection.
-- `07_pdf_compress.py`: Ghostscript Distiller wrapper (300 DPI).
-- `08_pdf_find_duplicates.py`: Multi-modal deduplication engine.
-- `09_pdf_verify.py`: Post-merge validation (Page count/Size checks).
-- `10_pdf_split.py`: Smart splitter (e.g., 200MB chunks for LLMs).
-- `11_pdf_pipeline.py`: One-click automation of the entire workflow.
-- `12_pdf_batch_retry.py`: Resumes failed batch operations.
-- `13_pdf_resplit.py`: Fixes oversized chunks by resplitting them. (Binary/Semantic/Subset).
+- `00_convert_epubs.py`: **[Stage 0]** Pre-converts EPUBs to PDF (Pandoc + WeasyPrint).
+- `01_pdf_health_check.py`: **[Stage 1]** Non-destructive MRI scan of PDF structure.
+- `02_pdf_repair.py`: **[Stage 1]** Ghostscript-based PDF reconstruction agent.
+- `04_pdf_ocr_diagnose.py`: **[Stage 2]** Statistical text density analyzer.
+- `05_pdf_ocr_apply.py`: **[Stage 2]** OCRmyPDF wrapper with Deskew/Clean.
+- `06_pdf_compress.py`: **[Stage 4]** Ghostscript Distiller wrapper (300 DPI).
+- `07_pdf_merge.py`: **[Stage 5]** Recursive book merger with ToC injection.
+- `pipeline_master.py`: **[Orchestrator]** Production pipeline runner.
+- `resume_from_compression.py`: **[Utility]** Resumes failed jobs from Stage 4.

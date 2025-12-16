@@ -1,3 +1,2 @@
-/mnt/d/Project/Testing-books/Advanced Software Testing - Vol. 1, 2nd Edition Guide to the ISTQB Advanced Certification as an Advanced Test Analyst.pdf
-/mnt/d/Project/Testing-books/Agile Software Development, Principles, Patterns, and Practices.pdf
-/mnt/d/Project/Testing-books/Foundations of Software Testing ISTQB Certification, 4th .pdf
+/mnt/d/workstation-pdf/Project/Design Patterns books/Microservices Patterns _ With Examples in Java -- Chris Richardson; Safari, an O'Reilly Media Company -- 1st edition, 2018 -- Manning Publications Co (1).pdf
+/mnt/d/workstation-pdf/Project/Design Patterns books/Agile resources/istqb-agile-tester3.pdf

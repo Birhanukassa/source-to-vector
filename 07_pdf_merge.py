@@ -122,6 +122,30 @@ def merge_books(base_dir, output_file):
     files = get_files(base_dir)
     print(f"Found {len(files)} source files to merge.")
     
+    # --- DEDUPLICATION: Remove EPUBs if PDF exists ---
+    print("Checking for duplicates (EPUB vs PDF)...")
+    pdf_basenames = {os.path.splitext(os.path.basename(f))[0].lower() for f in files if f.lower().endswith('.pdf')}
+    
+    unique_files = []
+    for f in files:
+        if f.lower().endswith('.epub'):
+            basename = os.path.splitext(os.path.basename(f))[0].lower()
+            if basename in pdf_basenames:
+                print(f"  [Duplicate] Found PDF version for: {os.path.basename(f)}")
+                print(f"     -> Deleting redundant EPUB: {f}")
+                try:
+                    os.remove(f)
+                except Exception as e:
+                    print(f"     -> Error deleting: {e}")
+                continue
+        unique_files.append(f)
+    
+    if len(files) != len(unique_files):
+        print(f"Removed {len(files) - len(unique_files)} duplicate EPUBs.")
+        # Refresh file list just in case
+        files = unique_files
+    # --------------------------------------------------
+    
     # First pass: collect info and count pages
     print("Scanning page counts...")
     book_info = []  # (title, page_count, start_page)

@@ -141,15 +141,19 @@ if __name__ == "__main__":
         
     candidates = scan_directory(sys.argv[1])
     
+    candidate_count = len(candidates)
     print(f"\n{'-'*60}")
-    print(f"SUMMARY: Found {len(candidates)} files likely needing OCR")
+    print(f"SUMMARY: Found {candidate_count} files likely needing OCR")
     print(f"{'-'*60}")
     
-    if len(candidates) > 0:
+    if candidate_count > 0:
         with open("force_ocr_list.txt", "w") as f:
             for c in candidates:
                 f.write(f"{c}\n")
         print("List saved to 'force_ocr_list.txt'")
         print("To run OCR on these files, use:")
         print("while read f; do python3 apply_single_ocr.py \"$f\"; done < force_ocr_list.txt") 
-        # (Assuming we make a simple wrapper or use smart_ocr with a force flag)
+    else:
+        if os.path.exists("force_ocr_list.txt"):
+            os.remove("force_ocr_list.txt")
+            print("✅ Cleaned up old 'force_ocr_list.txt' (System is clean)")
